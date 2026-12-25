@@ -1,0 +1,7 @@
+format foundation.package/v1
+name bitops
+version 0.1.0
+language 2
+fcs strict
+source src
+test_source tests
