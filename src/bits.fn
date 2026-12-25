@@ -77,3 +77,16 @@ fn Reverse(value u64) u64 {
         ((out >> 4) & 0x0F0F0F0F0F0F0F0F)
     Swap(out)
 }
+
+// Returns the logarithm to the base of two times 256, wrong by less than 5.
+// This is enough to guess how many bits something takes. Zero gives zero.
+fn Log2(value u64) u64 {
+    if value == 0 return 0
+    const zeros = LeadingZeros(value)
+    const word u64 = 64
+    const whole u64 = 256
+    const rest = ((value << zeros) >> 55) & 255
+    // The curve lies above the line from one power to the next.
+    const more = (rest * (whole - rest) * 88) >> 16
+    (word - zeros - 1) * 256 + rest + more
+}

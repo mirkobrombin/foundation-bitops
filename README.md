@@ -9,6 +9,7 @@ with large numbers.
 - `Left`, `Right`, `Left32` and `Right32` turn bits around the end.
 - `Ones`, `LeadingZeros` and `TrailingZeros` count bits. `Swap` turns the order of the bytes around and
   `Reverse` that of the bits.
+- `Log2` guesses a logarithm in parts of 256, to compare how many bits things take.
 
 ## Use
 
