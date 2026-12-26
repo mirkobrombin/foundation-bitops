@@ -7,9 +7,9 @@ fn largest() u64 {
 
 // Adds two numbers and keeps the lowest 64 bits.
 fn Add(left u64, right u64) u64 {
-    const room = largest() - left
-    if right > room return right - room - 1
-    left + right
+    const low = (left & 0xFFFFFFFF) + (right & 0xFFFFFFFF)
+    const high = (left >> 32) + (right >> 32) + (low >> 32)
+    ((high & 0xFFFFFFFF) << 32) | (low & 0xFFFFFFFF)
 }
 
 // Takes a number from another and keeps the lowest 64 bits.
